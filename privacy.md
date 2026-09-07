@@ -5,81 +5,186 @@ permalink: /privacy/
 
 # Privacy Policy
 
-_Last updated: 2026-07-16_
+_Last updated: 2026-09-07_
 
 Stoics ("the app") is operated by YeahBuddyGames ("we", "us"). This policy
 describes what data we collect, why, and how it is handled.
 
-## What we collect
+## Information used by the app
 
-**Device identifier.** When you first launch the app, we generate a random
-identifier (a UUID) and store it on your device. The identifier lets us
-associate your subscription with your installation. We do not use Apple's
-IDFA, and we do not link this identifier to any other account, name, or
-email address you have not provided.
+**Anonymous installation and preferences.** Our server creates a random
+installation identifier when the app connects. We use it to associate your
+conversations, chosen mentor, memory, trial, subscription, and app activity
+with your installation. A sign-in name or email address is not required.
+"Anonymous" means that we do not require your real identity; text you choose
+to share can still identify you. On iPhone, the authentication token and
+free-trial end date are stored in the system Keychain and can survive
+uninstalling the app.
 
-**Your messages.** When you send a message in a conversation, the message
-text is transmitted to our server and forwarded to an AI model provider so
-that a reply can be generated. Each reply is then transmitted back to your
-device and stored locally in your installation of the app.
+**Situations, conversations, and letter replies you share.** Completing
+onboarding with a situation shares it with our service for personalization;
+in iPhone version 1.5, this action is labelled **Open my reflection**.
+Sending a chat message shares that message. Saving a reply on the letter
+screen, or requesting a mentor reply to it, shares your reflection and its
+prompt. In iPhone version 1.5, the save action is labelled **Save & share
+with mentor**; earlier versions called it **Keep in journal**. Our server
+and AI provider process this content, relevant conversation context, and
+mentor memory to generate responses and personal letters. Conversation
+messages and responses are stored on our server and locally in the app.
 
-For up to seven days after a message is sent, we retain it on our server in
-order to give the AI model conversational context for follow-up turns and
-to investigate abuse, errors, or service problems. After seven days, server
-copies of conversation content are deleted on a rolling basis.
+**Mentor memory and personal letters.** We keep a persistent summary of
+details you share, including an onboarding situation, to help the mentor
+remember context across conversations and write personal letters. This
+memory is shared across the app's philosopher voices. The summary can be
+inaccurate; you can view, edit, or erase it in the app. We also store
+generated personal letters temporarily so repeated opens can show the same
+letter. A timestamp may record when a message triggers a safety safeguard,
+so the service can adjust subsequent personalization.
 
-**Subscription state.** When you purchase or restore a subscription, Apple
-returns a signed transaction receipt. We forward that receipt to our server
-to verify the subscription is valid and to record its expiration date. We
-do not receive your name, email address, billing address, or payment card
-information from Apple. Apple's privacy practices are described in their
-Customer Privacy Policy.
+**Local journal, next steps, and check-ins.** Entries written and saved
+directly in the iPhone **Journal** tab stay in the app's local storage.
+The iPhone's saved next steps, check-in outcomes, practice history, and
+reminder preferences also stay locally. Saving a next step does not send
+that step to our server. If you choose to discuss it and send the resulting
+chat message, the text you send is processed like other conversations.
+Letter replies that you explicitly share also have a local journal copy.
 
-**Diagnostics.** We log server-side errors and request metadata (timestamp,
-HTTP status, generic error class) for the purpose of operating the service.
-These logs do not contain message content beyond what is required to debug
-a specific failure.
+If a shared letter reflection cannot be delivered, the iPhone app keeps a
+local pending copy, including its text, prompt, and mentor, and retries
+sharing when the app reconnects. Successfully shared items are removed
+from that pending queue; their local journal entries remain.
+
+**Subscriptions.** For App Store purchases and restores, we send Apple's
+signed transaction information to our server for verification. We keep
+subscription status, product and transaction identifiers, and expiration
+information associated with the anonymous installation. Apple handles
+billing; we do not receive payment card details from Apple. Google Play
+subscriptions similarly use purchase tokens and subscription information
+to verify access on Android.
+
+**Usage and purchase analytics.** We collect first-party app activity linked
+to the anonymous installation identifier. This includes the app version,
+days of use, message counts, and milestones such as completing onboarding,
+opening a letter, saving a reflection, choosing a reminder, viewing plans,
+and starting, completing, cancelling, or failing a purchase. These records
+help us find broken features and understand whether people return and find
+the app useful. The milestone events do not include the text of your
+messages, journal entries, next steps, or check-ins.
+
+**Diagnostics and abuse prevention.** Our infrastructure processes network
+requests and logs technical information such as timestamps, errors,
+response status, performance, and installation identifiers. Some error
+logs may include limited AI output or provider error details. We use a
+hashed IP address to limit repeated anonymous registrations. We also keep
+request and daily usage counters to protect the service.
+
+**Support and shared content.** If you email support, we receive your email
+address and what you send us. If you use the system share sheet, content
+you choose to share is passed to the destination you select and is then
+subject to that destination's practices.
+
+## How long information is kept
+
+- **Conversations, mentor memory, installation profiles, subscription
+  records, and installation-linked usage history** currently have no
+  automatic deletion period in our service. They remain until removed
+  through the controls described below. Expiring a trial or cancelling a
+  subscription does not erase them.
+- **Cached personal letters** are set to expire three days after they are
+  stored. This does not erase the mentor memory used to write them or copies
+  already saved on your device.
+- **Short-term service counters** have expiry settings of approximately two
+  minutes for request limits, up to two days for daily limits, and up to two
+  hours for registration limits based on a hashed IP address.
+- **Current backend application logs** have a 30-day retention setting.
+  Deleting app data does not immediately remove entries from these logs.
+- **Local data** remains until you remove it using the app's controls or
+  remove its storage. iPhone backups and Keychain data are also subject to
+  your device and Apple settings.
+
+The expiry settings for cached letters and counters use Amazon DynamoDB's
+automatic deletion service. Removal is asynchronous and can occur several
+days after the expiry time, as described in
+[AWS's explanation of expiry](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html).
 
 ## What we do not do
 
 - We do not sell or share your data with advertisers.
 - We do not use third-party analytics SDKs in the app.
-- We do not perform any tracking as defined by Apple's App Tracking
-  Transparency framework.
-- We do not attempt to identify you across apps or websites.
+- We do not use Apple's advertising identifier (IDFA).
+- We do not combine app activity with data from other companies' apps or
+  websites to track you for advertising.
+
+Our first-party promotional links count visits by campaign link. Those
+counts are not joined to your app installation, and the link counter does
+not store an individual visitor identifier.
 
 ## Third-party processors
 
-To deliver the service, we send message text to an AI model hosted by
-DeepInfra, Inc., who routes it to DeepSeek models. DeepInfra processes the
-text solely to generate a reply and does not retain it beyond the duration
-of the request. See DeepInfra's privacy policy at
-[deepinfra.com/privacy](https://deepinfra.com/privacy) for their full
-terms.
+Our current AI hosting provider is **DeepInfra, Inc.**, using DeepSeek
+models. The content sent for AI processing can include your situation,
+messages, relevant conversation history, shared letter reflections, and
+mentor memory. Provider and model configurations can change; we update
+this policy when our processing practices change. DeepInfra's own handling
+of inference data is described in its
+[data privacy documentation](https://docs.deepinfra.com/account/data-privacy)
+and [privacy policy](https://deepinfra.com/privacy).
 
-Subscription transactions are processed entirely by Apple via StoreKit.
-Server infrastructure is hosted on Amazon Web Services in the United
-States.
+**Amazon Web Services** hosts our backend and database in the United
+States. **Apple** processes App Store transactions through StoreKit;
+**Google** processes Google Play transactions on Android. See
+[AWS's customer data privacy information](https://aws.amazon.com/compliance/data-privacy-faq/)
+and the [Apple](https://www.apple.com/legal/privacy/) and
+[Google](https://policies.google.com/privacy) privacy policies for their
+respective services.
 
 ## Children
 
-Stoics is rated 9+ on the App Store and is not directed at children under 13. We do not
-knowingly collect any data from children under 13. If you believe a child
-has used the app and provided data, please contact us and we will delete
-the associated installation.
+Stoics is not directed at children under 13. We do not knowingly collect
+data from children under 13. If you believe a child has used the app and
+provided data, please contact us about removing the associated data.
 
-## Your rights
+## Your controls and deletion
 
-You may delete your installation at any time by deleting the app. This
-removes your device identifier and locally stored conversations. To
-request server-side deletion of any retained messages associated with your
-device identifier, email the support address below with the identifier you
-wish to delete; we will action the request within thirty days.
+On iPhone, open **Settings → What he remembers** to view, edit, or erase the
+mentor memory. Erasing memory also clears pending letter shares and cached
+personal letters in our service. It leaves your conversation history and
+local journal entries in place. A later conversation or explicit share can
+create new memory, and an existing conversation can still supply its
+earlier context to a new reply.
+
+Use **Settings → Delete my data** to request removal of your installation's
+server-side profile, subscription entitlement record, mentor memory,
+cached letters, conversations, and associated usage records. After the
+server confirms, the iPhone app clears its local conversations, journal,
+next steps, check-ins, pending shares, and preferences. This requires a
+connection; the app reports a failure if it cannot complete the server
+request.
+
+A minimal deletion marker associated with the former random identifier is
+kept to prevent old authentication tokens or unfinished requests from
+restoring deleted data. It contains no conversation or journal content.
+The iPhone retains the free-trial end date in Keychain to prevent repeated
+free trials. Shared abuse-prevention counters and existing operational
+logs expire according to their retention settings. If you continue using
+the app after deletion, it registers a new anonymous installation.
+
+Deleting an individual local journal entry removes its queued share if it
+has not already been sent; it does not erase memory from content already
+shared with the service. Use the memory or full deletion controls for that.
+Uninstalling the app alone does not delete server data and may leave
+Keychain records on an iPhone. Deleting data does not cancel a subscription;
+manage cancellation through Apple or Google Play.
+
+You can also contact **support@stoics.chat** with a privacy or deletion
+request. Because no email sign-in is required, we may need information
+that lets us locate the correct installation. Avoid sending additional
+private journal content merely to identify it.
 
 ## Changes to this policy
 
-If we materially change this policy, we will update the "Last updated"
-date and, where possible, surface the change in the app on next launch.
+If we change this policy, we will update the "Last updated" date on this
+page. The current policy is accessible from the app's Settings.
 
 ## Contact
 
