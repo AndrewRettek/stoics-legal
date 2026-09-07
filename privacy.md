@@ -43,9 +43,12 @@ so the service can adjust subsequent personalization.
 
 **Local journal, next steps, and check-ins.** Entries written and saved
 directly in the iPhone **Journal** tab stay in the app's local storage.
-The iPhone's saved next steps, check-in outcomes, practice history, and
-reminder preferences also stay locally. Saving a next step does not send
-that step to our server. If you choose to discuss it and send the resulting
+The iPhone's saved next-step text, detailed practice history, and reminder
+preferences also stay locally. Starting with version 1.5.1, a content-free
+event records that you saved an entry or step, or completed a check-in. A
+check-in event includes its category (tried, not yet, or changed), but no
+written explanation or step text. Saving a next step does not send
+that step's text to our server. If you choose to discuss it and send the resulting
 chat message, the text you send is processed like other conversations.
 Letter replies that you explicitly share also have a local journal copy.
 
@@ -71,6 +74,28 @@ help us find broken features and understand whether people return and find
 the app useful. The milestone events do not include the text of your
 messages, journal entries, next steps, or check-ins.
 
+Starting with iPhone version 1.5.1, these events include first-open time and
+time zone, event times, app version and build, platform, random session and
+action identifiers, and whether the installation was already using the
+app before this measurement began. We record interactive sessions,
+displayed mentor replies, saved steps, check-in categories, saved journal
+entries, opened letters, plan screens, product-loading results, purchase
+attempt results, and restore results. The app temporarily queues these
+events locally when it cannot send them. We use the first-open time zone
+to compare calendar days consistently, including after travel. We do not
+request GPS or precise location for this purpose.
+
+**Apple Ads attribution.** On eligible new iPhone installations in version
+1.5.1 or later, the app obtains an attribution token from Apple's
+AdServices framework and sends it to our server. Our server sends that
+token to Apple to check whether an Apple Ads campaign led to the install.
+We do not store the raw token. We associate Apple's attribution result
+with the anonymous installation, including available campaign, ad group,
+keyword, ad, country or region, and conversion information. This lets us
+measure whether a campaign brings people who return to practice or
+subscribe. An unavailable result is not treated as proof of an organic
+install. This does not use IDFA or share your reflection text with Apple.
+
 **Diagnostics and abuse prevention.** Our infrastructure processes network
 requests and logs technical information such as timestamps, errors,
 response status, performance, and installation identifiers. Some error
@@ -86,10 +111,15 @@ subject to that destination's practices.
 ## How long information is kept
 
 - **Conversations, mentor memory, installation profiles, subscription
-  records, and installation-linked usage history** currently have no
+  records, first-open and attribution metadata, and older installation-linked
+  usage milestones** currently have no
   automatic deletion period in our service. They remain until removed
   through the controls described below. Expiring a trial or cancelling a
   subscription does not erase them.
+- **Dated practice and purchase analytics introduced in version 1.5.1**
+  are set to expire 180 days after the server stores them. Retrying an
+  existing event does not extend its expiry. These analytics records are
+  separate from the subscription records used to verify paid access.
 - **Cached personal letters** are set to expire three days after they are
   stored. This does not erase the mentor memory used to write them or copies
   already saved on your device.
@@ -102,14 +132,15 @@ subject to that destination's practices.
   remove its storage. iPhone backups and Keychain data are also subject to
   your device and Apple settings.
 
-The expiry settings for cached letters and counters use Amazon DynamoDB's
+The expiry settings for dated analytics, cached letters, and counters use Amazon DynamoDB's
 automatic deletion service. Removal is asynchronous and can occur several
 days after the expiry time, as described in
 [AWS's explanation of expiry](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html).
 
 ## What we do not do
 
-- We do not sell or share your data with advertisers.
+- We do not sell your data. Apple Ads attribution uses the limited token
+  exchange described above; it does not send conversation or journal text.
 - We do not use third-party analytics SDKs in the app.
 - We do not use Apple's advertising identifier (IDFA).
 - We do not combine app activity with data from other companies' apps or
@@ -117,7 +148,9 @@ days after the expiry time, as described in
 
 Our first-party promotional links count visits by campaign link. Those
 counts are not joined to your app installation, and the link counter does
-not store an individual visitor identifier.
+not store an individual visitor identifier. Apple App Store campaign links
+also provide campaign-level reports. These link reports are separate from
+the installation-level Apple Ads attribution described above.
 
 ## Third-party processors
 
@@ -131,7 +164,8 @@ of inference data is described in its
 and [privacy policy](https://deepinfra.com/privacy).
 
 **Amazon Web Services** hosts our backend and database in the United
-States. **Apple** processes App Store transactions through StoreKit;
+States. **Apple** processes App Store transactions through StoreKit and
+provides Apple Ads attribution through AdServices;
 **Google** processes Google Play transactions on Android. See
 [AWS's customer data privacy information](https://aws.amazon.com/compliance/data-privacy-faq/)
 and the [Apple](https://www.apple.com/legal/privacy/) and
@@ -155,9 +189,10 @@ earlier context to a new reply.
 
 Use **Settings → Delete my data** to request removal of your installation's
 server-side profile, subscription entitlement record, mentor memory,
-cached letters, conversations, and associated usage records. After the
+cached letters, conversations, associated usage records, and Apple Ads
+attribution metadata. After the
 server confirms, the iPhone app clears its local conversations, journal,
-next steps, check-ins, pending shares, and preferences. This requires a
+next steps, check-ins, pending shares, queued analytics, and preferences. This requires a
 connection; the app reports a failure if it cannot complete the server
 request.
 
@@ -165,7 +200,9 @@ A minimal deletion marker associated with the former random identifier is
 kept to prevent old authentication tokens or unfinished requests from
 restoring deleted data. It contains no conversation or journal content.
 The iPhone retains the free-trial end date in Keychain to prevent repeated
-free trials. Shared abuse-prevention counters and existing operational
+free trials, and a local true/false marker records that the app has been
+used before so a data reset is not counted as a new download. The marker
+contains no previous installation identifier or content. Shared abuse-prevention counters and existing operational
 logs expire according to their retention settings. If you continue using
 the app after deletion, it registers a new anonymous installation.
 
