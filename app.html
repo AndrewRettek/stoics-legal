@@ -1,224 +1,77 @@
 ---
 layout: none
 permalink: /
-title: Stoics — seven philosophers, one group chat
+title: Stoics — The Council
 ---
-{% comment %}
-  This is the ROOT page as of 2026-08-06. It used to live at /app/ while the
-  support page held root, which meant every link posted anywhere landed on a
-  support page. Support moved to /support/ — where it always also existed — and
-  the App Store "App Support" URL was repointed there the same day. /app/ still
-  resolves via app.md so links already published do not 404.
-{% endcomment %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stoics — seven philosophers who argue about your problem</title>
-<meta name="description" content="Bring a real problem to seven ancient philosophers. They answer in their own voice, cite the passage, and disagree with each other. iPhone and iPad.">
+<title>Stoics: The Council — Think through hard decisions</title>
+<meta name="description" content="Hear both sides of a decision with Stoics for iPhone and iPad. Try the free daily case or bring your own dilemma with Plus.">
 <link rel="canonical" href="https://stoics.chat/">
-
-<!-- Open Graph: this page's whole job is to be pasted into Reddit, Hacker News
-     and group chats, all of which render a card from these tags. Without them
-     a link reads as a bare URL, which is the difference between a post that
-     looks like a product and one that looks like spam. -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stoics.chat/">
-<meta property="og:title" content="Seven philosophers, one group chat">
-<meta property="og:description" content="They answer in their own voice, cite the passage, and disagree with each other.">
-<meta property="og:image" content="https://stoics.chat/assets/shot-chat.jpg">
+<meta property="og:title" content="Should I bring it up? — Stoics: The Council">
+<meta property="og:description" content="A friend keeps borrowing money. Hear both sides before you decide what to say.">
+<meta property="og:image" content="https://stoics.chat/assets/council-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-
 <style>
-  /* The app's own palette, from Theme.swift / Theme.kt, so the page and the
-     product do not look like two different things. */
-  :root {
-    --parchment: #EDE8DC;
-    --card: #F7F4EC;
-    --olive: #4E5B41;
-    --ink: #2B2A24;
-    --faint: #8C8676;
-    --hairline: #DCD5C4;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--parchment);
-    color: var(--ink);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 22px 72px; }
-  h1 {
-    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-    font-size: clamp(2rem, 7vw, 3rem);
-    line-height: 1.12;
-    letter-spacing: -0.5px;
-    margin: 0 0 18px;
-  }
-  .lede { font-size: clamp(1.05rem, 3.4vw, 1.2rem); color: var(--faint); margin: 0 0 34px; }
-  h2 {
-    font-family: Georgia, "Iowan Old Style", serif;
-    font-size: 1.35rem; margin: 52px 0 14px;
-  }
-  ul.points { list-style: none; padding: 0; margin: 0 0 36px; }
-  ul.points li { padding: 9px 0 9px 22px; position: relative; }
-  ul.points li::before {
-    content: "·"; position: absolute; left: 4px; color: var(--olive); font-weight: 700;
-  }
-  .cta {
-    display: inline-block; background: var(--olive); color: #fff;
-    text-decoration: none; font-weight: 600; font-size: 1.05rem;
-    padding: 15px 30px; border-radius: 10px;
-  }
-  .cta:hover { background: #3f4a34; }
-  .cta-note { color: var(--faint); font-size: 0.92rem; margin: 14px 0 0; }
-  /* Horizontal scroll rather than a stack: three tall phone shots stacked push
-     everything else off the page on mobile. */
-  .shots {
-    display: flex; gap: 16px; overflow-x: auto; padding: 6px 0 14px;
-    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-  }
-  .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; width: 210px; }
-  .shots img {
-    width: 100%; height: auto; display: block;
-    border: 1px solid var(--hairline); border-radius: 12px; background: var(--card);
-  }
-  .shots figcaption { color: var(--faint); font-size: 0.85rem; margin-top: 8px; }
-  blockquote {
-    margin: 0 0 20px; padding: 16px 18px; background: var(--card);
-    border-left: 3px solid var(--olive); border-radius: 4px;
-  }
-  blockquote p { margin: 0 0 8px; }
-  blockquote p:last-child { margin: 0; }
-  blockquote .who { font-weight: 600; }
-  blockquote cite {
-    display: block; color: var(--faint); font-size: 0.82rem;
-    font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 6px;
-  }
-  .fine { color: var(--faint); font-size: 0.88rem; }
-  footer {
-    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--hairline);
-    color: var(--faint); font-size: 0.9rem;
-  }
-  footer a { color: var(--olive); }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --parchment: #1C1B17; --card: #24231E; --ink: #EDE8DC;
-      --faint: #9A9484; --hairline: #3A382F;
-    }
-  }
+*{box-sizing:border-box}
+body{background:#f8f4e9;color:#202b25;margin:0;font:17px/1.55 system-ui,sans-serif}
+.wrap{width:min(1100px,90%);margin:auto}
+a{color:inherit;text-underline-offset:4px}
+header,nav,.brand,.links,footer{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:24px 0;border-bottom:1px solid #cbc7b9}
+.brand{font:700 29px Georgia,serif;gap:11px}
+.brand img{border-radius:12px}
+nav,footer,.note{font-size:14px}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:6%;padding:54px 0}
+.kicker{font:bold 12px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#825022}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(54px,6.6vw,88px);margin:20px 0}
+h1 i{color:#576543}
+h2{font-size:clamp(36px,4vw,60px);margin:14px 0 24px}
+h3{font-size:32px;margin:0}
+.lead{font:clamp(21px,2vw,25px)/1.45 Georgia,serif;max-width:36ch}
+.links{gap:18px;margin-top:28px;font-size:16px}
+.cta{display:inline-block;padding:14px 21px;background:#243d32;color:white;border-radius:9px;text-decoration:none;font-weight:600}
+.cta:hover{background:#465731}
+.note{color:#54594e;max-width:60ch}
+.demo{overflow:hidden;background:radial-gradient(ellipse at top,#536151,#172e27);height:585px;border-radius:230px 230px 18px 18px;padding:64px 0 0;position:relative}
+.demo img{display:block;width:min(84%,363px);margin:auto;border:6px solid #15221b;border-radius:36px;box-shadow:0 12px 40px #101d18}
+section{border-top:1px solid #cbc7b9;padding:50px 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+article{padding:30px;border:1px solid #c9c4b2;border-radius:18px}
+article+article{background:#243d32;color:#faf7ee}
+footer{justify-content:flex-start;border-top:1px solid #cbc7b9}
+@media(max-width:750px){header,nav{gap:12px}.hero,.plans{display:block}.hero{padding:26px 0}.demo{height:450px;margin:30px auto 0;max-width:430px;padding-top:45px}.links{gap:14px}article+article{margin-top:16px}section{padding:34px 0}header{padding:16px 0}.brand{font-size:23px}nav{font-size:13px}}
 </style>
 </head>
-<body>
-<div class="wrap">
-
-  <h1>Seven philosophers,<br>one group chat.</h1>
-  <p class="lede">
-    Bring something you are actually stuck on. Marcus Aurelius, Seneca,
-    Epictetus, Zeno and Cato answer in their own voice — joined by Diogenes the
-    Cynic and Epicurus, who came to disagree.
-  </p>
-
-  <a class="cta" href="https://apps.apple.com/us/app/id6788806297">Get it on the App Store</a>
-  <a class="cta" href="https://play.google.com/store/apps/details?id=com.rettek.stoics">Get it on Google Play</a>
-  <p class="cta-note">iPhone, iPad and Android. Free for seven days.</p>
-
-  <h2>It is an argument, not an answer</h2>
-  <ul class="points">
-    <li>All seven voices — ask one by name, or put it to the room.</li>
-    <li>Real citations. A named text and passage, never invented.</li>
-    <li>The guests exist to disagree. Epicurus contests the Stoics on their own porch.</li>
-    <li>A daily reading and a reflection, with a streak if you want one.</li>
-  </ul>
-
-  <h2>What that looks like</h2>
-  <blockquote>
-    <p><span class="who">Epictetus.</span> You did not want the title. You wanted
-    to be the sort of man who gets it, and that is a different hunger, which no
-    promotion has ever fed.</p>
-    <cite>after Enchiridion</cite>
-  </blockquote>
-  <blockquote>
-    <p><span class="who">Diogenes.</span> He has your job and you have your envy.
-    Of the two of you, only one is carrying something heavy.</p>
-    <cite>via Diogenes Laërtius, Lives VI</cite>
-  </blockquote>
-  <p class="fine">
-    Illustrative of the form and the citation style. Replies are generated fresh
-    for what you bring, so yours will not be these.
-  </p>
-
-  <div class="shots">
-    <figure>
-      <img src="{{ '/assets/shot-chat.jpg' | relative_url }}" alt="A group chat where several philosophers reply in turn, each with a citation."
-           width="620" height="1347" loading="lazy">
-      <figcaption>The room, mid-argument</figcaption>
-    </figure>
-    <figure>
-      <img src="{{ '/assets/shot-voices.jpg' | relative_url }}" alt="The seven philosophers with portraits and dates."
-           width="620" height="1347" loading="lazy">
-      <figcaption>Who is in the room</figcaption>
-    </figure>
-    <figure>
-      <img src="{{ '/assets/shot-readings.jpg' | relative_url }}" alt="A daily reading from the Stoic canon with a reflection prompt."
-           width="620" height="1347" loading="lazy">
-      <figcaption>A reading a day</figcaption>
-    </figure>
-  </div>
-
-  <h2>Being straight with you</h2>
-  <p class="fine">
-    Replies are AI-generated in the voice of historical figures. They are not the
-    words of those people, and Stoics is not therapy, medical, legal or financial
-    advice. It is for reflection. If you are in crisis, the app will say so and
-    point you somewhere that can actually help.
-  </p>
-  <p class="fine">
-    Free for seven days, then $4.99 a month or $39.99 a year. Cancel in your
-    Apple or Google account settings.
-  </p>
-
-  <p style="margin-top:34px">
-    <a class="cta" href="https://apps.apple.com/us/app/id6788806297">Get it on the App Store</a>
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.rettek.stoics">Get it on Google Play</a>
-  </p>
-
-  <!-- Support has to be answerable ON this page, not just linked from it.
-       The App Store "App Support" URL for every shipped version through 1.2.6
-       is https://stoics.chat — this page. Apple locks a READY_FOR_SALE
-       version's supportUrl, so it cannot be repointed at /support/ until 1.2.7
-       ships. Until then a seeker tapping App Support arrives here, and must
-       find a way to reach a human without hunting. -->
-  <h2 id="support">Need help?</h2>
-  <p>
-    Email <a href="mailto:support@stoics.chat">support@stoics.chat</a> and a
-    person will answer. Include your iOS version and what you were doing.
-  </p>
-  <ul class="points">
-    <li><strong>Billing, refunds, or cancelling</strong> — manage or cancel any
-      time in Settings → your name → Subscriptions on your iPhone. Refunds are
-      handled by Apple at
-      <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
-    <li><strong>Delete your data</strong> — email the address above and it will
-      be removed. Your reflections never leave your device.</li>
-    <li><strong>Report a reply</strong> — long-press any philosopher's message
-      and choose “Report this response”, or use Settings → Report AI content.</li>
-    <li><strong>In crisis?</strong> Please contact real help rather than the app:
-      in the US, call or text <a href="tel:988">988</a>.</li>
-  </ul>
-  <p class="fine">
-    Full details on the <a href="{{ '/support/' | relative_url }}">support page</a>.
-  </p>
-
-  <footer>
-    <a href="{{ '/support/' | relative_url }}">Support</a> ·
-    <a href="{{ '/privacy/' | relative_url }}">Privacy</a> ·
-    <a href="{{ '/terms/' | relative_url }}">Terms</a><br>
-    Yeah Buddy Games · <a href="mailto:support@stoics.chat">support@stoics.chat</a>
-  </footer>
-
+<body><div class="wrap">
+<header><div class="brand"><img width="42" height="42" src="/assets/council-icon.png" alt="">Stoics</div>
+<nav aria-label="Main"><a href="#plus">Plans</a><a href="#support">Support</a><a href="mailto:support@stoics.chat">Contact</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="kicker">The Council · iPhone &amp; iPad</div>
+<h1>Should I <i>bring it up?</i></h1>
+<p class="lead">A close friend keeps borrowing money. Do you ask for it back or wait for them to mention it?</p>
+<p>Seneca would speak up before resentment sets in. Diogenes would let it go. Hear the arguments, pick a side and put your verdict in your own words.</p>
+<div class="links"><a class="cta" href="https://apps.apple.com/app/apple-store/id6788806297?pt=129141619&amp;ct=council_web&amp;mt=8">Get Stoics on the App Store</a><a href="https://api.stoics.chat/today">Try today’s case ↗</a></div>
+<p class="note">The daily case is free. Bring your own dilemma with Plus, included for seven days on first install. No automatic charge.</p>
 </div>
-</body>
-</html>
+<div class="demo"><img src="/assets/personal-case.png" alt="A personal case in Stoics Plus. Seneca argues for speaking up and Diogenes for letting it go."></div>
+</div>
+<section id="plus"><div class="kicker">How it works</div><h2>One decision at a time.</h2>
+<div class="plans"><article><h3>Every day · Free</h3><p>Three philosophers take on a new dilemma. Read their arguments, check the sources and seal your verdict. The next morning, open a letter from your mentor.</p><a href="https://api.stoics.chat/today">Read today’s case</a></article>
+<article><h3>Make it yours · Plus</h3><p>Tap “Bring a case” to ask about your situation. Take the debate another round or reply to your mentor’s letter.</p><strong>US $4.99/month or $34.99/year</strong><p>After the free week, keep the daily case free or choose a subscription. Local prices appear before purchase. Subscriptions renew until cancelled.</p></article></div>
+<p class="note">Live cases and letters use AI. The voices are interpretations, not historical quotations or professional advice.</p>
+<p>On Android? <a href="https://play.google.com/store/apps/details?id=com.rettek.stoics">See the Android edition and its features on Google Play</a>.</p>
+</section>
+<section id="support"><h2>Need help?</h2><p>Email <a href="mailto:support@stoics.chat">support@stoics.chat</a> for help with your account, data or a response you want to report. Please leave private dilemmas out of your email.</p>
+<p>On iPhone or iPad, manage billing in Settings → your name → Subscriptions. Request a refund at <a href="https://reportaproblem.apple.com">Apple</a>.</p>
+<p>In crisis? In the US, call or text <a href="tel:988">988</a> for immediate support.</p></section>
+</main>
+<footer><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>Yeah Buddy Games</footer>
+</div></body></html>
